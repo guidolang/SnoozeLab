@@ -124,9 +124,29 @@ struct InterventionAnalysisTests {
     @Test func badNightDefinition() {
         #expect(night(0, [6]).isBad(threshold: 6))
         #expect(!night(0, [6.25]).isBad(threshold: 6))
-        #expect(night(0, [9, 1]).isBad(threshold: 6))  // any waking
+        #expect(!night(0, [9, 1]).isBad(threshold: 6))  // a waking alone isn't bad
+        #expect(!night(0, [3, 7]).isBad(threshold: 6))  // the long stretch can come later
+        #expect(night(0, [5, 6]).isBad(threshold: 6))  // no stretch over 6 h
         #expect(!night(0, [7]).isBad(threshold: 6))
         #expect(night(0, [7]).isBad(threshold: 7))
+    }
+
+    @Test func evidenceTiers() {
+        #expect(Evidence(p: 0.049, n: 5) == .strong)
+        #expect(Evidence(p: 0.05, n: 5) == .moderate)
+        #expect(Evidence(p: 0.099, n: 5) == .moderate)
+        #expect(Evidence(p: 0.1, n: 5) == .suggestive)
+        #expect(Evidence(p: 0.2, n: 5) == .weak)
+        #expect(Evidence(p: 0.299, n: 5) == .weak)
+        #expect(Evidence(p: 0.3, n: 5) == .none)
+        #expect(Evidence(p: 0.01, n: 4) == .insufficient)
+    }
+
+    @Test func unloggedMornings() {
+        let logged: Set<Date> = [start, Day.adding(2, to: start)]
+        let today = Day.adding(4, to: start)
+        #expect(Day.unloggedMornings(logged: logged, through: today).map { Day.between(start, $0) } == [1, 3, 4])
+        #expect(Day.unloggedMornings(logged: [], through: today).isEmpty)
     }
 
     @Test func thresholdChangesBadNightCounts() {

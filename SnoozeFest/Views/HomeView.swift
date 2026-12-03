@@ -1,5 +1,6 @@
 import SwiftData
 import SwiftUI
+import UniformTypeIdentifiers
 
 enum HomeSheet: Identifiable {
     /// Log or edit one specific night.
@@ -70,6 +71,9 @@ struct HomeView: View {
     @State private var detailGroup: InterventionGroup?
     /// The chart's period (intervals back from today); the logs show the same dates.
     @State private var page = 0
+    @State private var showBackupReminder = false
+    /// The CSV being saved from the backup reminder.
+    @State private var backupDocument: CSVDocument?
 
     var body: some View {
         let entryByDate = entryByDate
@@ -145,11 +149,29 @@ struct HomeView: View {
                 }
             }
             .navigationDestination(item: $detailGroup) { InterventionDetailView(group: $0) }
+            .onAppear(perform: refreshDays)
             .onReceive(NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)) { _ in
-                today = Day.today
+                refreshDays()
+            }
+            .onReceive(NotificationCenter.default.publisher(for: .NSSystemTimeZoneDidChange)) { _ in
+                refreshDays()
             }
             .onChange(of: scenePhase) {
-                if scenePhase == .active { today = Day.today }
+                if scenePhase == .active { refreshDays() }
+            }
+            .task(id: [Double(unloggedCount), today.timeIntervalSince1970]) {
+                await AppBadge.update(unlogged: unloggedCount, isTracking: !entries.isEmpty, today: today)
+            }
+            .alert("Time to back up", isPresented: $showBackupReminder) {
+                Button("Save CSV…") { startBackup() }
+                Button("Later", role: .cancel) {}
+            } message: {
+                Text(backupReminderMessage)
+            }
+            .fileExporter(isPresented: Binding(get: { backupDocument != nil }, set: { if !$0 { backupDocument = nil } }),
+                          document: backupDocument, contentType: .commaSeparatedText,
+                          defaultFilename: BackupReminder.defaultFilename) { result in
+                if case .success = result { BackupReminder.recordBackup() }
             }
             .sheet(isPresented: $showSettings) { SettingsView() }
             .sheet(item: $sheet) { sheet in
@@ -268,14 +290,38 @@ struct HomeView: View {
     /// Unlogged mornings since the first logged night. Last night is left out of the full list
     /// because the "Log last night" button covers it.
     private func missingMornings(recorded: [Date: SleepEntry], includingToday: Bool) -> Set<Date> {
-        guard let first = entries.last?.date else { return [] }
-        var missing = Set<Date>()
-        var day = Day.adding(1, to: first)
-        while day < today || (includingToday && day == today) {
-            if recorded[day] == nil { missing.insert(day) }
-            day = Day.adding(1, to: day)
+        let missing = Set(Day.unloggedMornings(logged: Set(recorded.keys), through: today))
+        return includingToday ? missing : missing.subtracting([today])
+    }
+
+    /// Realigns stored dates to the current time zone (after travel) and updates `today`.
+    private func refreshDays() {
+        TimeZoneSync.run(context)
+        today = Day.today
+        // Count in the store: at launch the @Query results may not be loaded yet.
+        let hasData = ((try? context.fetchCount(FetchDescriptor<SleepEntry>())) ?? 0) > 0
+        if hasData && BackupReminder.shouldShow(today: today) {
+            showBackupReminder = true
         }
-        return missing
+    }
+
+    private var backupReminderMessage: String {
+        let since = BackupReminder.lastBackup().map { " Last backup: \($0.formatted(.dateTime.month(.abbreviated).day())) (\(Day.between($0, today)) days ago)." } ?? ""
+        return "Save a CSV copy of your data, e.g. to your iCloud Drive folder.\(since)"
+    }
+
+    private func startBackup() {
+        guard let content = try? DataStore.snapshot(context) else { return }
+        // Wait for the alert to finish dismissing, or the save dialog isn't presented.
+        Task {
+            try? await Task.sleep(for: .milliseconds(500))
+            backupDocument = CSVDocument(content)
+        }
+    }
+
+    /// Nights still to log, last night included; shown on the app icon.
+    private var unloggedCount: Int {
+        missingMornings(recorded: entryByDate, includingToday: true).count
     }
 
     // MARK: - Timeline grouping
@@ -341,7 +387,7 @@ struct NightRow: View {
                     Text(entry.segments.map(\.hoursText).joined(separator: " + "))
                         .font(.subheadline.weight(.medium)).monospacedDigit()
                     if isBad {
-                        Text(entry.isInterrupted ? "Woke \(entry.wakeCount)×" : "Short")
+                        Text("Short")
                             .font(.caption2.weight(.semibold))
                             .foregroundStyle(Theme.badNight)
                             .padding(.horizontal, 6).padding(.vertical, 2)

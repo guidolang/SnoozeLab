@@ -40,9 +40,11 @@ struct Night: Equatable, Hashable {
     var isInterrupted: Bool { segments.count > 1 }
     /// Hours slept before the first waking.
     var uninterruptedHours: Double { segments.first ?? 0 }
+    /// Hours of the longest stretch, wherever it falls in the night.
+    var longestStretch: Double { segments.max() ?? 0 }
 
-    /// A bad night has a waking, or a first stretch of `threshold` hours or less.
+    /// A bad night has no stretch longer than `threshold` hours. Wakings alone don't count.
     func isBad(threshold: Double) -> Bool {
-        isInterrupted || uninterruptedHours <= threshold
+        longestStretch <= threshold
     }
 }

@@ -78,7 +78,7 @@ struct EffectCard: View {
                     change: analysis.badNightsDifference.signedPointsText,
                     isImprovement: analysis.badNightsDifference < 0,
                     detail: (analysis.badNightsP.map { "p = \($0.pValueText) · " } ?? "")
-                        + "Woke up, or first stretch ≤ \(analysis.before.badNightThreshold.hoursText) h.",
+                        + "Longest stretch ≤ \(analysis.before.badNightThreshold.hoursText) h.",
                     evidence: analysis.badNightsEvidence,
                     outlook: analysis.badNightsOutlook
                 )
@@ -211,8 +211,8 @@ struct MetricComparison: View {
     /// Green/red only when there's at least suggestive evidence; otherwise neutral.
     private var changeColor: Color {
         switch evidence {
-        case .strong, .suggestive: isImprovement ? .green : .red
-        case .none, .insufficient: .primary
+        case .strong, .moderate, .suggestive: isImprovement ? .green : .red
+        case .weak, .none, .insufficient: .primary
         }
     }
 }

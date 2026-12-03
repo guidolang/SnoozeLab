@@ -99,7 +99,9 @@ extension Evidence {
     var color: Color {
         switch self {
         case .strong: .green
+        case .moderate: .teal
         case .suggestive: .orange
+        case .weak: .yellow
         case .none, .insufficient: .secondary
         }
     }
@@ -107,7 +109,9 @@ extension Evidence {
     var symbol: String {
         switch self {
         case .strong: "checkmark.seal.fill"
+        case .moderate: "checkmark.circle.fill"
         case .suggestive: "eye.fill"
+        case .weak: "circle.dotted"
         case .none: "equal.circle"
         case .insufficient: "hourglass"
         }

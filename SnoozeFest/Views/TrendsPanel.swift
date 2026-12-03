@@ -292,7 +292,7 @@ struct TrendsSections: View {
         return HStack {
             StatTile(title: "Uninterrupted", value: avg.isNaN ? "–" : "\(avg.formatted(.number.precision(.fractionLength(1)))) h",
                      caption: "avg first stretch")
-            StatTile(title: "Bad nights", value: included.isEmpty ? "–" : "\(bad.percentText) (\(badCount))", caption: "woke or ≤ \(badNightThreshold.hoursText) h")
+            StatTile(title: "Bad nights", value: included.isEmpty ? "–" : "\(bad.percentText) (\(badCount))", caption: "longest stretch ≤ \(badNightThreshold.hoursText) h")
         }
     }
 

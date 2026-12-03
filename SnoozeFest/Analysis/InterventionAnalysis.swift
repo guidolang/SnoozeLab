@@ -17,20 +17,28 @@ struct InterventionGroup: Identifiable, Hashable {
 }
 
 enum Evidence {
-    case strong, suggestive, none, insufficient
+    case strong, moderate, suggestive, weak, none, insufficient
 
     /// Minimum nights on each side before we run any test.
     static let minimumNights = 5
 
     init(p: Double?, n: Int) {
         guard let p, n >= Evidence.minimumNights else { self = .insufficient; return }
-        if p < 0.05 { self = .strong } else if p < 0.20 { self = .suggestive } else { self = .none }
+        switch p {
+        case ..<0.05: self = .strong
+        case ..<0.10: self = .moderate
+        case ..<0.20: self = .suggestive
+        case ..<0.30: self = .weak
+        default: self = .none
+        }
     }
 
     var label: String {
         switch self {
         case .strong: "Strong evidence of a difference"
+        case .moderate: "Moderate evidence, likely a real difference"
         case .suggestive: "Suggestive, keep watching"
+        case .weak: "Weak hint, could easily be chance"
         case .none: "No clear difference yet"
         case .insufficient: "Not enough data"
         }
@@ -39,7 +47,9 @@ enum Evidence {
     var shortLabel: String {
         switch self {
         case .strong: "Strong"
+        case .moderate: "Moderate"
         case .suggestive: "Suggestive"
+        case .weak: "Weak"
         case .none: "Unclear"
         case .insufficient: "Not enough data"
         }
@@ -48,7 +58,7 @@ enum Evidence {
 
 struct WindowSummary {
     var nights: [Night]
-    /// Nights whose first stretch is this many hours or less count as bad.
+    /// Nights whose longest stretch is this many hours or less count as bad.
     var badNightThreshold: Double
 
     var count: Int { nights.count }
