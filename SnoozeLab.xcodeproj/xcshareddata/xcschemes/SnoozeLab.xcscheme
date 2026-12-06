@@ -15,9 +15,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "5F0000000000000000000101"
-               BuildableName = "SnoozeFest.app"
-               BlueprintName = "SnoozeFest"
-               ReferencedContainer = "container:SnoozeFest.xcodeproj">
+               BuildableName = "SnoozeLab.app"
+               BlueprintName = "SnoozeLab"
+               ReferencedContainer = "container:SnoozeLab.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -34,9 +34,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "5F0000000000000000000102"
-               BuildableName = "SnoozeFestTests.xctest"
-               BlueprintName = "SnoozeFestTests"
-               ReferencedContainer = "container:SnoozeFest.xcodeproj">
+               BuildableName = "SnoozeLabTests.xctest"
+               BlueprintName = "SnoozeLabTests"
+               ReferencedContainer = "container:SnoozeLab.xcodeproj">
             </BuildableReference>
          </TestableReference>
       </Testables>
@@ -56,9 +56,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "5F0000000000000000000101"
-            BuildableName = "SnoozeFest.app"
-            BlueprintName = "SnoozeFest"
-            ReferencedContainer = "container:SnoozeFest.xcodeproj">
+            BuildableName = "SnoozeLab.app"
+            BlueprintName = "SnoozeLab"
+            ReferencedContainer = "container:SnoozeLab.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -73,9 +73,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "5F0000000000000000000101"
-            BuildableName = "SnoozeFest.app"
-            BlueprintName = "SnoozeFest"
-            ReferencedContainer = "container:SnoozeFest.xcodeproj">
+            BuildableName = "SnoozeLab.app"
+            BlueprintName = "SnoozeLab"
+            ReferencedContainer = "container:SnoozeLab.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

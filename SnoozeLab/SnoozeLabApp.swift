@@ -2,7 +2,7 @@ import SwiftData
 import SwiftUI
 
 @main
-struct SnoozeFestApp: App {
+struct SnoozeLabApp: App {
     var body: some Scene {
         WindowGroup {
             RootView()
@@ -24,9 +24,9 @@ struct RootView: View {
     }
 
     #if DEBUG
-    /// Development aid: `SNOOZEFEST_IMPORT=/path/to/file.csv` replaces the store on launch.
+    /// Development aid: `SNOOZELAB_IMPORT=/path/to/file.csv` replaces the store on launch.
     private func debugImportIfRequested() {
-        guard let path = ProcessInfo.processInfo.environment["SNOOZEFEST_IMPORT"],
+        guard let path = ProcessInfo.processInfo.environment["SNOOZELAB_IMPORT"],
               let text = try? String(contentsOfFile: path, encoding: .utf8),
               let content = try? CSVCodec.decode(text) else { return }
         try? DataStore.replaceAll(with: content, in: context)

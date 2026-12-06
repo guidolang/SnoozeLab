@@ -38,7 +38,7 @@ enum BackupReminder {
         defaults.string(forKey: lastBackupKey).flatMap(Day.parseISO)
     }
 
-    static var defaultFilename: String { "SnoozeFest-\(Day.iso(.now)).csv" }
+    static var defaultFilename: String { "SnoozeLab-\(Day.iso(.now)).csv" }
 }
 
 /// The CSV export as a document for the Files "Save" dialog (`fileExporter`).

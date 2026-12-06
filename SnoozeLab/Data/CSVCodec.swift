@@ -1,6 +1,6 @@
 import Foundation
 
-/// Reads and writes the SnoozeFest CSV format: one file, one row per night or
+/// Reads and writes the SnoozeLab CSV format: one file, one row per night or
 /// intervention, distinguished by `record_type`.
 enum CSVCodec {
     static let maxSegments = 4
@@ -59,7 +59,7 @@ enum CSVCodec {
             ($0.element.trimmingCharacters(in: .whitespaces).lowercased(), $0.offset)
         }, uniquingKeysWith: { first, _ in first })
         for required in ["record_type", "date"] where columns[required] == nil {
-            throw ImportError(line: 1, message: "Missing “\(required)” column. Is this a SnoozeFest export?")
+            throw ImportError(line: 1, message: "Missing “\(required)” column. Is this a SnoozeLab export?")
         }
         let segmentColumns = columns.keys.filter { $0.hasPrefix("segment_") }
             .sorted { Int($0.dropFirst(8)) ?? 0 < Int($1.dropFirst(8)) ?? 0 }

@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import SnoozeFest
+@testable import SnoozeLab
 
 struct CSVCodecTests {
     let day = Day.start(Date(timeIntervalSince1970: 1_750_000_000))

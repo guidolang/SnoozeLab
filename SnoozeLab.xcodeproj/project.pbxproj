@@ -12,24 +12,24 @@
 			containerPortal = 5F0000000000000000000001 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 5F0000000000000000000101;
-			remoteInfo = SnoozeFest;
+			remoteInfo = SnoozeLab;
 		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		5F0000000000000000000011 /* SnoozeFest.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SnoozeFest.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		5F0000000000000000000012 /* SnoozeFestTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SnoozeFestTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		5F0000000000000000000011 /* SnoozeLab.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SnoozeLab.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5F0000000000000000000012 /* SnoozeLabTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SnoozeLabTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		5F0000000000000000000021 /* SnoozeFest */ = {
+		5F0000000000000000000021 /* SnoozeLab */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = SnoozeFest;
+			path = SnoozeLab;
 			sourceTree = "<group>";
 		};
-		5F0000000000000000000022 /* SnoozeFestTests */ = {
+		5F0000000000000000000022 /* SnoozeLabTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = SnoozeFestTests;
+			path = SnoozeLabTests;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -55,8 +55,8 @@
 		5F0000000000000000000002 = {
 			isa = PBXGroup;
 			children = (
-				5F0000000000000000000021 /* SnoozeFest */,
-				5F0000000000000000000022 /* SnoozeFestTests */,
+				5F0000000000000000000021 /* SnoozeLab */,
+				5F0000000000000000000022 /* SnoozeLabTests */,
 				5F0000000000000000000003 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -64,8 +64,8 @@
 		5F0000000000000000000003 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				5F0000000000000000000011 /* SnoozeFest.app */,
-				5F0000000000000000000012 /* SnoozeFestTests.xctest */,
+				5F0000000000000000000011 /* SnoozeLab.app */,
+				5F0000000000000000000012 /* SnoozeLabTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -73,9 +73,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		5F0000000000000000000101 /* SnoozeFest */ = {
+		5F0000000000000000000101 /* SnoozeLab */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 5F0000000000000000000301 /* Build configuration list for PBXNativeTarget "SnoozeFest" */;
+			buildConfigurationList = 5F0000000000000000000301 /* Build configuration list for PBXNativeTarget "SnoozeLab" */;
 			buildPhases = (
 				5F0000000000000000000041 /* Sources */,
 				5F0000000000000000000031 /* Frameworks */,
@@ -86,18 +86,18 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				5F0000000000000000000021 /* SnoozeFest */,
+				5F0000000000000000000021 /* SnoozeLab */,
 			);
-			name = SnoozeFest;
+			name = SnoozeLab;
 			packageProductDependencies = (
 			);
-			productName = SnoozeFest;
-			productReference = 5F0000000000000000000011 /* SnoozeFest.app */;
+			productName = SnoozeLab;
+			productReference = 5F0000000000000000000011 /* SnoozeLab.app */;
 			productType = "com.apple.product-type.application";
 		};
-		5F0000000000000000000102 /* SnoozeFestTests */ = {
+		5F0000000000000000000102 /* SnoozeLabTests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 5F0000000000000000000302 /* Build configuration list for PBXNativeTarget "SnoozeFestTests" */;
+			buildConfigurationList = 5F0000000000000000000302 /* Build configuration list for PBXNativeTarget "SnoozeLabTests" */;
 			buildPhases = (
 				5F0000000000000000000042 /* Sources */,
 				5F0000000000000000000032 /* Frameworks */,
@@ -109,13 +109,13 @@
 				5F0000000000000000000B01 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
-				5F0000000000000000000022 /* SnoozeFestTests */,
+				5F0000000000000000000022 /* SnoozeLabTests */,
 			);
-			name = SnoozeFestTests;
+			name = SnoozeLabTests;
 			packageProductDependencies = (
 			);
-			productName = SnoozeFestTests;
-			productReference = 5F0000000000000000000012 /* SnoozeFestTests.xctest */;
+			productName = SnoozeLabTests;
+			productReference = 5F0000000000000000000012 /* SnoozeLabTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
@@ -137,7 +137,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 5F0000000000000000000300 /* Build configuration list for PBXProject "SnoozeFest" */;
+			buildConfigurationList = 5F0000000000000000000300 /* Build configuration list for PBXProject "SnoozeLab" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -151,8 +151,8 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				5F0000000000000000000101 /* SnoozeFest */,
-				5F0000000000000000000102 /* SnoozeFestTests */,
+				5F0000000000000000000101 /* SnoozeLab */,
+				5F0000000000000000000102 /* SnoozeLabTests */,
 			);
 		};
 /* End PBXProject section */
@@ -194,7 +194,7 @@
 /* Begin PBXTargetDependency section */
 		5F0000000000000000000B01 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 5F0000000000000000000101 /* SnoozeFest */;
+			target = 5F0000000000000000000101 /* SnoozeLab */;
 			targetProxy = 5F0000000000000000000A01 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
@@ -269,7 +269,7 @@
 				DEVELOPMENT_TEAM = 42H7D2F5GH;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = SnoozeFest;
+				INFOPLIST_KEY_CFBundleDisplayName = SnoozeLab;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -280,7 +280,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.guidolang.snoozefest;
+				PRODUCT_BUNDLE_IDENTIFIER = com.guidolang.snoozelab;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
@@ -298,7 +298,7 @@
 				DEVELOPMENT_TEAM = 42H7D2F5GH;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = SnoozeFest;
+				INFOPLIST_KEY_CFBundleDisplayName = SnoozeLab;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -309,7 +309,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.guidolang.snoozefest;
+				PRODUCT_BUNDLE_IDENTIFIER = com.guidolang.snoozelab;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
@@ -326,12 +326,12 @@
 				DEVELOPMENT_TEAM = 42H7D2F5GH;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.guidolang.snoozefestTests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.guidolang.snoozelabTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SnoozeFest.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/SnoozeFest";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SnoozeLab.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/SnoozeLab";
 			};
 			name = Debug;
 		};
@@ -344,19 +344,19 @@
 				DEVELOPMENT_TEAM = 42H7D2F5GH;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.guidolang.snoozefestTests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.guidolang.snoozelabTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SnoozeFest.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/SnoozeFest";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SnoozeLab.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/SnoozeLab";
 			};
 			name = Release;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		5F0000000000000000000300 /* Build configuration list for PBXProject "SnoozeFest" */ = {
+		5F0000000000000000000300 /* Build configuration list for PBXProject "SnoozeLab" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				5F0000000000000000000401 /* Debug */,
@@ -365,7 +365,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		5F0000000000000000000301 /* Build configuration list for PBXNativeTarget "SnoozeFest" */ = {
+		5F0000000000000000000301 /* Build configuration list for PBXNativeTarget "SnoozeLab" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				5F0000000000000000000411 /* Debug */,
@@ -374,7 +374,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		5F0000000000000000000302 /* Build configuration list for PBXNativeTarget "SnoozeFestTests" */ = {
+		5F0000000000000000000302 /* Build configuration list for PBXNativeTarget "SnoozeLabTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				5F0000000000000000000421 /* Debug */,

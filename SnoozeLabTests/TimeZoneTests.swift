@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import SnoozeFest
+@testable import SnoozeLab
 
 /// Stored dates are local midnights; travel must not move them to another day.
 struct TimeZoneTests {

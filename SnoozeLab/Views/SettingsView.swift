@@ -28,7 +28,7 @@ struct SettingsView: View {
                         Label("Save backup to Files…", systemImage: "folder")
                     }
                     .disabled(entries.isEmpty && interventions.isEmpty)
-                    ShareLink(item: exportFile, preview: SharePreview("SnoozeFest data (\(entries.count) nights)")) {
+                    ShareLink(item: exportFile, preview: SharePreview("SnoozeLab data (\(entries.count) nights)")) {
                         Label("Export data as CSV", systemImage: "square.and.arrow.up")
                     }
                     .disabled(entries.isEmpty && interventions.isEmpty)
@@ -58,7 +58,7 @@ struct SettingsView: View {
                 } header: {
                     Text("About")
                 } footer: {
-                    Text("Your data never leaves this device unless you export it. SnoozeFest is not a medical device and doesn't provide medical advice.")
+                    Text("Your data never leaves this device unless you export it. SnoozeLab is not a medical device and doesn't provide medical advice.")
                 }
 
                 Section {

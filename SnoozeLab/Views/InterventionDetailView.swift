@@ -130,11 +130,11 @@ struct MethodologyView: View {
                 section("Reading the badges",
                         "Averages and p-values appear from the first night after an intervention, but the badges wait until there are \(Evidence.minimumNights) nights on each side.\nStrong evidence: p < 0.05.\nModerate: p < 0.10.\nSuggestive: p < 0.20.\nWeak: p < 0.30.\nUnclear: p ≥ 0.30.\nNot enough data: fewer than \(Evidence.minimumNights) nights on one side.")
                 section("Nights until strong evidence",
-                        "For an intervention that's still running (no later intervention yet), SnoozeFest estimates how many more nights you'd need to log to reach strong evidence: p < 0.05 with at least \(Evidence.minimumNights) nights on each side. It assumes both periods keep their current average and spread (with a single night after, its spread is assumed to match the before period's), and that the before period grows as the rules above allow. It's a rough guide: early differences often shrink as more nights come in, and checking repeatedly until something turns significant makes false alarms more likely. If it would take more than a year, SnoozeFest says it's unlikely.")
+                        "For an intervention that's still running (no later intervention yet), SnoozeLab estimates how many more nights you'd need to log to reach strong evidence: p < 0.05 with at least \(Evidence.minimumNights) nights on each side. It assumes both periods keep their current average and spread (with a single night after, its spread is assumed to match the before period's), and that the before period grows as the rules above allow. It's a rough guide: early differences often shrink as more nights come in, and checking repeatedly until something turns significant makes false alarms more likely. If it would take more than a year, SnoozeLab says it's unlikely.")
                 section("Things to keep in mind",
                         "Sleep naturally varies, and nights aren't fully independent of each other. Travel, illness, school holidays and several simultaneous interventions can all create or hide effects. Trying one intervention at a time makes results much clearer.")
                 section("Not medical advice",
-                        "SnoozeFest helps you organise observations to discuss with your child's doctor. It doesn't diagnose or recommend treatment.")
+                        "SnoozeLab helps you organise observations to discuss with your child's doctor. It doesn't diagnose or recommend treatment.")
             }
             .padding()
         }

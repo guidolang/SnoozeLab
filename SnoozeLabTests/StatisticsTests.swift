@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import SnoozeFest
+@testable import SnoozeLab
 
 /// Reference values computed with scipy 1.18 (`ttest_ind(after, before, equal_var=False)`, `fisher_exact`).
 struct StatisticsTests {

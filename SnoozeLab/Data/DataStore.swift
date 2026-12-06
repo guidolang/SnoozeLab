@@ -34,7 +34,7 @@ enum DataStore {
 struct CSVExportFile: Transferable {
     var content: CSVCodec.Content
 
-    var filename: String { "SnoozeFest-\(Day.iso(.now)).csv" }
+    var filename: String { "SnoozeLab-\(Day.iso(.now)).csv" }
 
     static var transferRepresentation: some TransferRepresentation {
         FileRepresentation(exportedContentType: .commaSeparatedText) { file in
