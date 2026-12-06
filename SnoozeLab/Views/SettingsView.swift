@@ -15,19 +15,11 @@ struct SettingsView: View {
     @State private var importError: String?
     @State private var confirmDeleteAll = false
     @State private var message: String?
-    @State private var backupDocument: CSVDocument?
-    @State private var lastBackup = BackupReminder.lastBackup()
 
     var body: some View {
         NavigationStack {
             Form {
                 Section {
-                    Button {
-                        backupDocument = CSVDocument(exportFile.content)
-                    } label: {
-                        Label("Save backup to Files…", systemImage: "folder")
-                    }
-                    .disabled(entries.isEmpty && interventions.isEmpty)
                     ShareLink(item: exportFile, preview: SharePreview("SnoozeLab data (\(entries.count) nights)")) {
                         Label("Export data as CSV", systemImage: "square.and.arrow.up")
                     }
@@ -40,7 +32,7 @@ struct SettingsView: View {
                 } header: {
                     Text("Backup")
                 } footer: {
-                    Text("\(entries.count) nights and \(interventions.count) interventions stored on this iPhone.\(lastBackupText) Saving a backup to Files (e.g. iCloud Drive) resets the reminder shown every \(BackupReminder.intervalDays) days. Importing replaces all current data.")
+                    Text("\(entries.count) nights and \(interventions.count) interventions stored on this iPhone.\(lastBackupText) Saving from the backup reminder resets its \(BackupReminder.intervalDays)-day timer. Importing replaces all current data.")
                 }
 
                 Section {
@@ -68,14 +60,6 @@ struct SettingsView: View {
             .navigationTitle("Settings")
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
-            }
-            .fileExporter(isPresented: Binding(get: { backupDocument != nil }, set: { if !$0 { backupDocument = nil } }),
-                          document: backupDocument, contentType: .commaSeparatedText,
-                          defaultFilename: CSVCodec.exportFilename) { result in
-                if case .success = result {
-                    BackupReminder.recordBackup()
-                    lastBackup = BackupReminder.lastBackup()
-                }
             }
             .fileImporter(isPresented: $showImporter, allowedContentTypes: [.commaSeparatedText, .plainText]) { result in
                 handleImport(result)
@@ -107,7 +91,7 @@ struct SettingsView: View {
     }
 
     private var lastBackupText: String {
-        lastBackup.map { " Last backup: \($0.formatted(.dateTime.month(.abbreviated).day().year()))." } ?? ""
+        BackupReminder.lastBackup().map { " Last backup: \($0.formatted(.dateTime.month(.abbreviated).day().year()))." } ?? ""
     }
 
     private var exportFile: CSVExportFile {
