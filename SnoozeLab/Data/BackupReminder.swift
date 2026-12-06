@@ -37,8 +37,6 @@ enum BackupReminder {
     static func lastBackup(defaults: UserDefaults = .standard) -> Date? {
         defaults.string(forKey: lastBackupKey).flatMap(Day.parseISO)
     }
-
-    static var defaultFilename: String { "SnoozeLab-\(Day.iso(.now)).csv" }
 }
 
 /// The CSV export as a document for the Files "Save" dialog (`fileExporter`).

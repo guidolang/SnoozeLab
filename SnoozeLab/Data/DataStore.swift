@@ -34,11 +34,9 @@ enum DataStore {
 struct CSVExportFile: Transferable {
     var content: CSVCodec.Content
 
-    var filename: String { "SnoozeLab-\(Day.iso(.now)).csv" }
-
     static var transferRepresentation: some TransferRepresentation {
         FileRepresentation(exportedContentType: .commaSeparatedText) { file in
-            let url = FileManager.default.temporaryDirectory.appendingPathComponent(file.filename)
+            let url = FileManager.default.temporaryDirectory.appendingPathComponent(CSVCodec.exportFilename)
             try CSVCodec.encode(file.content).write(to: url, atomically: true, encoding: .utf8)
             return SentTransferredFile(url)
         }

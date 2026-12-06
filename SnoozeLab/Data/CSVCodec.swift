@@ -3,6 +3,7 @@ import Foundation
 /// Reads and writes the SnoozeLab CSV format: one file, one row per night or
 /// intervention, distinguished by `record_type`.
 enum CSVCodec {
+    static let exportFilename = "SnoozeLab.csv"
     static let maxSegments = 4
 
     static let header = [

@@ -71,7 +71,7 @@ struct SettingsView: View {
             }
             .fileExporter(isPresented: Binding(get: { backupDocument != nil }, set: { if !$0 { backupDocument = nil } }),
                           document: backupDocument, contentType: .commaSeparatedText,
-                          defaultFilename: BackupReminder.defaultFilename) { result in
+                          defaultFilename: CSVCodec.exportFilename) { result in
                 if case .success = result {
                     BackupReminder.recordBackup()
                     lastBackup = BackupReminder.lastBackup()
